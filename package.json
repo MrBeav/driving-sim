@@ -1,0 +1,1 @@
+{"type":"module","dependencies":{"three":"0.180.0"},"scripts":{"postinstall":"node vendor.mjs","start":"python3 -m http.server 8080 -d dist","test":"node smoke.mjs"}}
