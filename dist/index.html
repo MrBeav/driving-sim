@@ -14,7 +14,7 @@ section{padding:12px}#map{display:block;width:175px;height:114px;border-radius:1
 @media(pointer:coarse),(max-width:760px){.touch{display:flex;position:absolute;bottom:14px;gap:7px}.touch button{height:62px;width:64px;font-size:22px}.right{right:14px}.left{left:14px}footer{bottom:90px}#guide{display:none}#speed{font-size:46px}#map{width:112px;height:74px}.map .row{font-size:10px}.logo{font-size:16px}header button{padding:10px}.row{gap:6px}}
 @media(max-width:850px){nav{top:72px;min-width:245px;padding:7px 12px}#target{font-size:14px}nav svg{width:35px;height:35px;padding:6px}#msg{top:35%}}
 @media(max-height:520px){nav{top:10px;min-width:200px}.logo{display:none}header{justify-content:end;top:10px}.map{display:none}footer{bottom:12px;justify-content:center}#msg{top:19%}}
-</style>
+dialog{max-height:92dvh;overflow:auto;touch-action:pan-y}dialog *{touch-action:pan-y}@media(max-height:530px){dialog{width:90vw}dialog[open]{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}dialog p,dialog small{display:none}dialog button{margin:0}dialog h2{margin:0}}</style>
 <canvas id="world"></canvas><main>
 <header><div class="logo">LONDON <b>SHIFT</b></div><div class="row">
 <button id="cam" aria-label="Change camera"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg></button>
@@ -26,6 +26,6 @@ section{padding:12px}#map{display:block;width:175px;height:114px;border-radius:1
 <div id="dial" class="row"><div class="limit">20</div><span id="speed">0</span><div><div id="gear">D</div><small style="display:block">MPH</small></div></div></footer>
 <div class="touch left"><button data-key="a">◀</button><button data-key="d">▶</button></div><div class="touch right"><button aria-label="Brake and reverse" data-key="s">▼</button><button aria-label="Accelerate" class="chosen" data-key="w">▲</button></div>
 </main>
-<dialog><small>London Shift / Westminster</small><h2>Shift menu</h2><div class="row"><button id="taxi">Black cab</button><button id="truck">Freight lorry</button></div><p>Keep left. Stop inside the green bay to collect or deliver. Changing vehicle restarts the route.</p><button id="quality"></button><button id="reset">Reset vehicle to lane</button><button id="resume" class="chosen">Resume driving</button></dialog>
+<dialog><small>London Shift / Westminster</small><h2>Shift menu</h2><div class="row"><button id="taxi">Black cab</button><button id="truck">Freight lorry</button></div><p>Keep left. Stop inside the green bay to collect or deliver. Changing vehicle or route restarts the route.</p><button id="district"></button><button id="audio">Engine sound · On</button><button id="quality"></button><button id="reset">Reset vehicle to lane</button><button id="resume" class="chosen">Resume driving</button></dialog>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module" src="./game.js"></script></html>

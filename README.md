@@ -1,6 +1,6 @@
 # London Shift
 
-A Three.js driving prototype on a fictional 1.48 km London circuit. Drive a black cab or freight lorry in left-hand traffic. Stop inside the lime bay for a second to collect, then follow the next marker and stop again to earn £16.50 or £48. Earnings stay in this browser.
+A Three.js driving prototype on two fictional London circuits of 1.48 km and 2.24 km. Drive a black cab or freight lorry in left-hand traffic. Stop inside the lime bay for a second to collect, then follow the next marker and stop again to earn £16.50 or £48. Earnings stay in this browser.
 
 ## Run locally
 
@@ -17,14 +17,16 @@ Open http://localhost:8080 in a modern browser. On Windows use `py -m http.serve
 
 - W or up accelerates. S or down brakes and then reverses. Space holds the brake.
 - A and D or the left and right arrows steer. The route assists steering on bends.
-- C cycles through chase, front and elevated views. Escape opens the menu.
+- C cycles through chase, right-hand-drive cockpit and elevated views. Escape opens the menu.
+- The cockpit has a working steering wheel, speed display and simulated rev counter. Engine audio starts on a driving input and can be muted from the menu.
+- Select the Aldwych extension in the shift menu to add two stops per role. Switching routes reloads the page with the taxi selected and preserves saved earnings.
 - On touchscreens hold the arrow buttons. Tap pause to change jobs, recover your vehicle or change quality.
 - Mobile disables dynamic shadows and planar reflections. High and Ultra enable them with 1024 and 2048 pixel reflection targets respectively. Touch devices start on Mobile.
 
 ## Rendering and scope
 
-The WebGL2 path generates 4096 × 4096 asphalt and brick façade maps. Vehicles and landmarks use procedural geometry and solid materials. A sky probe supplies environment light. Twelve hemisphere rays per façade vertex estimate occlusion against neighbouring building bounds. The road uses a distorted planar reflection. The scene has no full path tracing or multi-bounce GI.
+The WebGL2 path generates 4096 × 4096 asphalt and brick façade maps. Vehicles and landmarks use procedural geometry and solid materials. A sky probe supplies environment light. Twelve hemisphere rays per façade vertex estimate occlusion and a warm bounce contribution from neighbouring building bounds. The road uses a distorted planar reflection. The scene has no full path tracing or multi-bounce GI.
 
 A software triangle renderer runs automatically when WebGL2 is unavailable. It omits textures, dynamic shadows and reflections and may show clipping. The landmark models and road layout are illustrative. Handling, collisions and traffic are simplified. There are no train or flight jobs in this version.
 
-Run `npm test` to simulate eight stops and check both payout schedules without a GPU.
+Run `npm test` to simulate 20 stops across both routes and check both payout schedules without a GPU.

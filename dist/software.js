@@ -20,13 +20,17 @@ export function software(canvas){
  if(z<depth[i]){depth[i]=z;rgba[i]=col}
  }}
  }
- const verts=[],color=new T.Color()
+ const verts=[],color=new T.Color(),frustum=new T.Frustum(),sphere=new T.Sphere(),lowPoly=new T.CylinderGeometry(1,1,1,6)
  function draw(o,m){
  let geom=o.geometry,mat=o.material
  if(!mat.color||o.isReflector)return
  if(!geom.boundingSphere)geom.computeBoundingSphere()
- let dist=A.setFromMatrixPosition(m).distanceTo(cam.position)
- if(dist>420&&geom.boundingSphere.radius<100)return
+ sphere.copy(geom.boundingSphere).applyMatrix4(m)
+ if(!frustum.intersectsSphere(sphere))return
+ let dist=sphere.center.distanceTo(cam.position)
+ if(dist>100&&sphere.radius<.28)return
+ if(dist>25&&geom.type==='CylinderGeometry'&&geom.parameters.radiusTop===1)geom=lowPoly
+ if(dist>420&&sphere.radius<100)return
  if(dist>15&&(geom.type==='RoundedBoxGeometry'||geom.parameters?.depthSegments>4)){
  if(!simple.has(geom)){let {width,height,depth}=geom.parameters;simple.set(geom,new T.BoxGeometry(width,height,depth))}
  geom=simple.get(geom)
@@ -59,7 +63,7 @@ export function software(canvas){
  depth=new Float32Array(w*h);img=ctx.createImageData(w,h);rgba=new Uint32Array(img.data.buffer)
  },render(scene,camera){
  cam=camera;scene.updateMatrixWorld();cam.updateMatrixWorld();projection.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)
- depth.fill(2)
+ frustum.setFromProjectionMatrix(projection);depth.fill(2)
  let light=A.copy(sun).multiplyScalar(500).add(cam.position).project(cam)
  let sx=(light.x+1)*w/2,sy=(1-light.y)*h/2
  for(let y=0;y<h;y++){
@@ -70,7 +74,7 @@ export function software(canvas){
  rgba[y*w+x]=(255<<24)|(Math.min(255,150+13*t+l*.45)<<16)|(Math.min(255,107+73*t+l*.8)<<8)|Math.min(255,62+183*t+l)
  }}
  scene.traverseVisible(o=>{
- if(!o.isMesh)return
+ if(!o.isMesh||o.isReflector||!o.material.color)return
  if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,tmp);model.multiplyMatrices(o.matrixWorld,tmp);draw(o,model)}}
  else draw(o,o.matrixWorld)
  })
