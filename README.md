@@ -21,12 +21,12 @@ Open http://localhost:8080 in a modern browser. On Windows use `py -m http.serve
 - The cockpit has a working steering wheel, speed display and simulated rev counter. Engine audio starts on a driving input and can be muted from the menu.
 - Select the Aldwych extension in the shift menu to add two stops per role. Switching routes reloads the page with the taxi selected and preserves saved earnings.
 - On touchscreens hold the arrow buttons. Tap pause to change jobs, recover your vehicle or change quality.
-- Mobile disables dynamic shadows and planar reflections. High and Ultra enable them with 1024 and 2048 pixel reflection targets respectively. Touch devices start on Mobile.
+- Mobile disables dynamic shadows and planar reflections. High and Ultra enable them with 1024 and 2048 pixel reflection targets respectively. Touch devices start on High and desktop devices on Ultra. If frame rates drop, switch to Mobile in the pause menu.
 
 ## Rendering and scope
 
-The WebGL2 path generates 4096 × 4096 asphalt and brick façade maps. Vehicles and landmarks use procedural geometry and solid materials. A sky probe supplies environment light. Twelve hemisphere rays per façade vertex estimate occlusion and a warm bounce contribution from neighbouring building bounds. The road uses a distorted planar reflection. The scene has no full path tracing or multi-bounce GI.
+The WebGL2 path generates 4096 × 4096 asphalt and brick façade maps. Vehicles and landmarks use procedural geometry and solid materials. A sky probe uses a generated 1672 × 941 dusk cloud image. The taxi is built from curved body sections. Street lamps, vehicle headlights and the segmented brake lights add accents at dusk. Twelve hemisphere rays per façade vertex estimate occlusion and a warm bounce contribution from neighbouring building bounds. The road uses a distorted planar reflection. The scene has no full path tracing or multi-bounce GI.
 
-A software triangle renderer runs automatically when WebGL2 is unavailable. It omits textures, dynamic shadows and reflections and may show clipping. The landmark models and road layout are illustrative. Handling, collisions and traffic are simplified. There are no train or flight jobs in this version.
+A software triangle renderer runs automatically when WebGL2 is unavailable. It draws a textured sky with an approximate screen-space reflection effect, omits dynamic shadows and can show clipping. The menu identifies it as Software. The WebGL2 path uses a separate planar reflection pass. The landmark models and road layout are illustrative. Handling, collisions and traffic are simplified. There are no train or flight jobs in this version.
 
 Run `npm test` to simulate 20 stops across both routes and check both payout schedules without a GPU.
